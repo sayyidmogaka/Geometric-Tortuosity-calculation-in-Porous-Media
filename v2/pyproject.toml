@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "rock-tortuosity"
+version = "0.2.0"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.12", "scikit-image>=0.23", "tifffile", "pillow>=10", "psutil>=5.9"]
+[project.optional-dependencies]
+api = ["fastapi", "uvicorn", "python-multipart"]
+ml = ["torch"]
+fmm = ["scikit-fmm"]
+cpu = ["numba>=0.61"]
+gpu = ["cupy-cuda12x; platform_system != 'Darwin'"]
+science = ["porespy>=3", "openpnm>=3"]
+notebook = ["matplotlib>=3.8", "nbformat>=5.10", "nbclient>=0.10", "ipykernel>=6.29"]
+test = ["pytest", "httpx"]
+[project.scripts]
+rock-tortuosity = "rock_tortuosity.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+rock_tortuosity = ["static/*"]
