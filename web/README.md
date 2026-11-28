@@ -1,0 +1,77 @@
+# Porous Paths: GitHub Pages playground
+
+Buildless static site. Publish this directory under `/tortuosity/` in the existing
+`sayyidmogaka.github.io` repository. All asset/worker/config paths are relative,
+so the playground works under that subdirectory without rewrites or an application
+server. The parent projects page links to the playground and displays an original
+Model300 slice. Existing portfolio pages are retained.
+
+## Browser mode
+
+The default uses a module Web Worker implementing face-graph BFS, weighted
+Dijkstra and first-order anisotropic Fast Marching. No uploaded input is sent
+to a server in browser mode. Computation supports scalar 1D–3D NPY and binary
+JSON, or opaque grayscale PNG/BMP. RGB images require explicit preprocessing.
+NPY object arrays and Fortran ordering are rejected; supported numeric dtypes
+are bool, 8/16/32-bit integers and 32/64-bit floats. No Python header is evaluated.
+
+Browser caps: 16 MiB files, 1 million voxels, 100000 voxels for FMM. Gallery files
+are three original 300² slices and a 48³ crop, with provenance metadata. Only
+these selected examples are published, not the complete input archive.
+
+The interface exposes threshold, polarity, voxel spacing, propagation axis,
+field/slice controls, graph-path overlay, sampled 3D points, painting/undo,
+mask NPY download and result JSON download. Four guided exercises and twelve
+primary-source reading links cover arrays, segmentation, graph paths, Eikonal
+methods, PoreSpy/OpenPNM, ML validation and API development.
+
+## Python backend on Vercel
+
+GitHub Pages cannot execute FastAPI. The research repository has a Vercel
+entrypoint at root `app.py`, `vercel.json`, `.python-version` and a minimal
+`requirements.txt`. It exports `rock_tortuosity.public_api:app`, independently
+of the local workbench API. Deploy from the repository root with Vercel's
+FastAPI framework preset, or import that development branch in Vercel.
+
+The public demo accepts at most 4 MiB per request, 120000 decoded voxels and
+25000 voxels for FMM. It omits PyTorch, GPU, Numba and PoreSpy/OpenPNM dependencies
+from the hosted function. Graph requests use SciPy's compiled shortest-path
+solver; the requested metric/spacing are validated before selecting that backend.
+Vercel's function duration is explicitly limited to 30 seconds. Arrays are
+sampled to at most 32 per axis in map responses, keeping responses bounded.
+Input files live only in a temporary directory and are removed after a request.
+The service admits one numerical request per warm instance and limits requests
+per instance; this is not a globally distributed quota or authentication system.
+
+CORS defaults to `https://sayyidmogaka.github.io`; the optional
+`TORTUOSITY_CORS_ORIGINS` environment variable is a comma-separated exact origin
+allowlist. For local browser-to-backend checks, add `http://127.0.0.1:18078`.
+CORS is a browser access policy, not authorization. Do not use this small public
+demo as a full research-volume or model-training service.
+
+The UI defaults to browser mode even when `config.json` contains `apiBase`.
+Visitors explicitly select FastAPI before a segmented mask is uploaded. A
+custom HTTPS API URL can be entered; no server-side URL fetching is performed.
+
+An accountless Vercel `--temporary` deployment can be claimed by its owner.
+The actual deployment/claim status must be verified and recorded separately;
+preparing these files alone is not evidence of a live backend.
+
+## Validation
+
+```powershell
+node --test web/tests/solver.test.js
+python -m pytest v2/tests/test_public_api.py -q
+```
+
+The cross-language fixtures compare every distance voxel with Python for 18
+cases across dimensions, axes and spacing. Other checks cover analytic channels,
+barriers, anisotropic path reconstruction, FMM refinement, NPY endianness and
+malformed input. Real-browser checks cover the 3D sample, fields/slices,
+painting/undo, blocked channels and Fast Marching.
+
+Primary hosting references:
+- https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
+- https://vercel.com/docs/frameworks/backend/fastapi
+- https://vercel.com/docs/functions/limitations
+- https://render.com/docs/deploy-fastapi (alternative long-running Python web service)

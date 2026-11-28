@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+**/__pycache__
+.pytest_cache
+data
+artifacts
+web
+v2/tests
+v2/results
+v2/src/rock_tortuosity/static
+*.ipynb
+*.docx
+Parallel Implementation*
