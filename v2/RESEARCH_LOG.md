@@ -188,6 +188,20 @@ with its existing research project linking to the playground. The thesis reposit
 main remains untouched. Vercel accountless deployment is attempted separately;
 its live/claim status must be verified, not inferred from deployment files.
 
+Publication result: the personal-site Pages workflow completed successfully for
+commit `ffe1d1781b3425a491498481ccd352de93729606`. The playground and gallery
+asset returned HTTP 200. The research development source was published in
+`bcf95005f2b786bfa94d3e64d2625a6fe65b2ee9`; the local checkout was synchronized
+without modifying working files or the thesis main branch.
+
+Vercel's temporary build reached READY after using a minimal deployment bundle
+and the tested Python 3.14 generation. Its public health route returned HTTP 403
+from the platform edge, so hosted numerical execution is not yet verified. The
+frontend continues to default to fully functional browser computation, with no
+preconfigured failing API URL. The owner must claim/link the temporary deployment
+and repeat health/upload/CORS verification. No credentials or private claim URL
+are committed. The temporary link's recorded expiry is 2026-11-28 16:30:50 EAT.
+
 ## References used in implementation
 
 - SciPy multi-source `min_only` Dijkstra: https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.csgraph.dijkstra.html

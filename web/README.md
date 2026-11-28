@@ -57,6 +57,22 @@ An accountless Vercel `--temporary` deployment can be claimed by its owner.
 The actual deployment/claim status must be verified and recorded separately;
 preparing these files alone is not evidence of a live backend.
 
+On 2026-11-28, the personal GitHub Pages deployment succeeded and the playground
+and original image assets returned HTTP 200. Research source was published only
+to `research/tortuosity-v2`; the thesis main branch was not modified.
+
+The minimal Vercel bundle built successfully as an accountless temporary
+deployment, but public `/health` returned HTTP 403 at the Vercel edge. It is not
+reported as a verified working public API, and its URL is not preconfigured in
+the playground. Claiming/linking the deployment in the owner's Vercel account
+and repeating the health/upload/CORS checks are still required. Temporary links
+expire; claim information stays out of published source.
+
+The Vercel runtime is pinned to Python 3.14, matching the tested local Python
+generation. Root `pyproject.toml` and `uv.lock` record hosted dependencies. A
+minimal staging bundle was used for the accountless CLI build to avoid tracing
+local data/model directories. CLI cache and login files are excluded from source.
+
 ## Validation
 
 ```powershell
