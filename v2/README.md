@@ -1,0 +1,11 @@
+# Rock Tortuosity v2 — research prototype
+
+Original thesis notebook remains unchanged. This prototype defines directional geometric tortuosity as shortest inlet-to-outlet pore path length divided by plane-centre separation. Face adjacency (2/4/6 neighbours) is used; this introduces grid bias, and does not measure hydraulic or diffusive tortuosity. Disconnected samples return null, not zero. Mean refers to reachable outlet voxels' shortest distances from any inlet voxel. Spanning porosity is the fraction of total voxels in components connecting both planes. 1D is a connectivity sanity check, not reconstruction of 3D pore geometry.
+
+Install locally: cd v2; python -m pip install -e ".[api,ml,test]"; python -m pytest; python benchmark.py.
+Run local API: uvicorn rock_tortuosity.api:app --reload; open http://127.0.0.1:8000/docs.
+Accepts scalar NPY, grayscale PNG/BMP and TIFF (including scalar stacks). Binary 0/1 input or explicit threshold and pore polarity. Spacing is comma-separated in NumPy axis order. A photograph of the exterior cannot recover internal 3D pore connectivity. Use segmented micro-CT or microscopy; 2D estimates are slice-specific. No deployment or trained model is included.
+
+BFS and morphological dilation use isotropic spacing; Dijkstra supports anisotropic spacing. Multiprocessing parallelizes independent axes, not a single distance transform. The benchmark reports wall time including worker overhead. Large volumes require optimized compiled algorithms and bounded memory. API is local-only: decoded-size limit is checked after decoding and does not prevent decompression bombs; production requires preflight metadata checks, isolated workers, quotas and timeouts.
+
+ML module is an untrained CNN with connectivity classification and conditional tortuosity regression. Train on exact numerical labels; split by parent rock specimen before patches; use independent lithologies, report MAE/RMSE, connectivity F1, latency and uncertainty. Do not publish predictions until validated. Future comparisons: fast marching (scikit-fmm), PoreSpy/OpenPNM transport metrics (distinct definitions), Numba/CuPy acceleration, CNN/ResNet and graph models. Validate against analytic phantoms and original thesis datasets.
