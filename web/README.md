@@ -91,3 +91,14 @@ Primary hosting references:
 - https://vercel.com/docs/frameworks/backend/fastapi
 - https://vercel.com/docs/functions/limitations
 - https://render.com/docs/deploy-fastapi (alternative long-running Python web service)
+
+## Editorial revision
+
+The current visual direction references https://allenai.org/: warm cream,
+deep teal, pink accents, large typography and a more spacious editorial sequence.
+It uses an original SVG contour illustration and the existing Model300 examples;
+no Ai2 logo, proprietary typeface or artwork is reused. DM Sans is loaded from
+Google Fonts with an Arial fallback. Personal/MSc marketing labels were removed;
+the footer reads “Research playground”. The implementation notebook link now
+opens the corrected, executed notebook; a byte-preserved historical copy remains
+under `archive/` in the research repository.

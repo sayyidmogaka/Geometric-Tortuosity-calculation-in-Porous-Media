@@ -1,7 +1,9 @@
 # Rock Tortuosity v2
 
 Local MSc research implementation for scalar 1D, 2D and 3D pore masks. The
-original thesis notebook and document remain unchanged in the repository root.
+historical thesis notebook is preserved under `archive/`, and the thesis document
+remains unchanged in the repository root. The root notebook now runs the corrected
+modular workflow, analytic checks, FMM refinement and Model300 crop comparisons.
 See `RESEARCH_LOG.md` for review findings, stage checks and experiment limits.
 
 ## Setup

@@ -13,6 +13,7 @@ fmm = ["scikit-fmm"]
 cpu = ["numba>=0.61"]
 gpu = ["cupy-cuda12x; platform_system != 'Darwin'"]
 science = ["porespy>=3", "openpnm>=3"]
+notebook = ["matplotlib>=3.8", "nbformat>=5.10", "nbclient>=0.10", "ipykernel>=6.29"]
 test = ["pytest", "httpx"]
 [project.scripts]
 rock-tortuosity = "rock_tortuosity.cli:main"

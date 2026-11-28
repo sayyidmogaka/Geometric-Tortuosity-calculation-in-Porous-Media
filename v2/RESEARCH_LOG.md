@@ -202,6 +202,35 @@ preconfigured failing API URL. The owner must claim/link the temporary deploymen
 and repeat health/upload/CORS verification. No credentials or private claim URL
 are committed. The temporary link's recorded expiry is 2026-11-28 16:30:50 EAT.
 
+## Stage 7: editorial redesign and executable implementation notebook
+
+At the user's request, the public site adopts an editorial direction informed by
+Ai2's cream surfaces, deep teal sections, pink accents and large sans-serif type.
+The contour artwork is original SVG illustration, not copied Ai2 imagery or a
+physical CT reconstruction. Removed the personal research header, MSc subtitle,
+“Scientific playground” heading, portfolio attribution under related research,
+and the personal/MSc footer. The implementation link, publisher-access notice and
+working scientific controls remain. Four metric explanations now distinguish
+minimum/mean tortuosity, porosity and connectivity.
+
+The user explicitly requested changes to the original notebook. Its prior bytes
+are preserved at `archive/Geometric_tortuosity_calculation.original.ipynb`, matching
+the initial development commit with SHA256
+`8b624b140859629833f28a013b14481d768d3a8fa03ee1f719ae4718d9066bc8`.
+The root notebook now calls the maintained package, removes Colab/fixed-path and
+duplicate implementation assumptions, checks the corrected distance ratio and
+disconnected states, demonstrates graph maps and paths, verifies FMM refinement,
+analyzes a bounded Model300 crop, checks shared-input CPU axes, and measures
+SciPy/Numba runtime and sampled RSS. The historical thesis document and repository
+main branch are not changed. Added a `notebook` development extra.
+
+Validation: 68 Python tests and seven browser-solver tests passed. All eight code
+cells in the updated notebook executed successfully, with outputs saved. Jupyter
+and Matplotlib runtime/profile state are kept in workspace scratch directories.
+Real-browser checks covered a 1440 px desktop grid, a 390 px mobile viewport with
+no horizontal overflow, the 48³ rock crop, field selection and slice normals.
+No browser console errors were observed. Browser viewport overrides were reset.
+
 ## References used in implementation
 
 - SciPy multi-source `min_only` Dijkstra: https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.csgraph.dijkstra.html
